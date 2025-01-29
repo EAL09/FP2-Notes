@@ -1,0 +1,170 @@
+\section[PFD]{Partial Fraction Decomposition\cite{mcacuk-pf2k9, JamesPF}}
+\label{sec:pfd}
+
+\begin{itemize}
+	\item For an algebraic fraction/rational, if the degree of the numerator
+	is less than the degree of the denominator,
+	it is a ``proper fraction".\\
+	It is an ``improper fraction" otherwise.
+	\item ``Partial Fraction Decomposition" (\textit{PFD}) is the
+	reversed process of adding algebraic fractions.\\
+	The resulting fractions are called the ``partial fractions"
+	of the original fraction.
+\end{itemize}
+
+\noindent PFDs have two stages: \textbf{Setup}, and \textbf{Solving}.
+
+\subsection{Setting up partial fractions}
+\label{sec:pfd-setup}
+
+\begin{itemize}
+	\item For every factor in the denominator, there is a partial fraction with
+	a the denominator of said factor, and a numerator of polynomial with
+	degree less than the denominator by at least 1.
+	
+	\item The partial fractions must account for all possible denominators
+	that may result in the original fractions denominator.
+\end{itemize}
+
+\begin{exmp}
+	\begin{equation*}\label{exmp:pfd-basicfactors}
+		\frac{3x+5}{(x-3)(2x+1)} = \frac{A}{(x-3)} + \frac{B}{(2x+1)}
+	\end{equation*}
+	The algebraic fraction has two distinct factors - \((x-3)\) and \((2x+1)\),
+	so there are two possible partial fractions. This results in the expression
+	on the right, where \(A\) and \(B\) are constants (polynomials of degree 0)
+\end{exmp}
+
+\begin{itemize}
+	\item From a algebraic fraction, the partial fractions degree in the numerator
+	is exactly one less than the degree of the denominator.\\
+\end{itemize}
+This usually applies for irreducible factors only, but it can be used in
+other cases where it hasn't been completely decomposed.
+
+\begin{exmp}\label{exmp:pfd-irreducible}
+	\begin{equation*}
+		\frac{2x+2}{(x-2)(x^2+x+1)} = \frac{A}{(2x+2)} + \frac{Bx+C}{(x^2+x+1)}
+	\end{equation*}
+	In this case, the degree of the numerator of both terms are exactly one less than
+	of the denominator. This cannot be decomposed anymore.
+\end{exmp}
+
+\begin{itemize}
+	\item For any repeated factors, proper fractions of the form \(\frac{K}{U}\) where \(K\) and \(U\) are polynomials.
+	\begin{equation}\label{eqn:pfd-repeatedfactors}
+		\frac{K}{U^n} = \frac{A}{U^1} + \frac{B}{U^2} + \dots + \frac{\lambda}{U^n}
+	\end{equation}
+	where \(A\) through \(\lambda\) are constants.
+\end{itemize}
+
+\begin{exmp}
+	\label{exmp:pfd-repeatedfactors}
+	\begin{equation*}
+		\frac{3x+1}{(x-1)^2(x+2)}
+	\end{equation*}
+	This expression has one unique factor, and a repeated one.
+	The possible factors are therefore \((x+2)\), \((x-1)\), and \((x-1)^2\),
+	as those are the only possible factors that can make up the original
+	denominator. So,
+	\begin{equation*}
+		\frac{3x+1}{(x-1)^2(x+2)} = \frac{A}{(x+2)} + \frac{B}{(x-1)} + \frac{C}{(x-1)^2}
+	\end{equation*}
+	It is possible to break the factors down to only \(\frac{A}{(x+2)} + \frac{Bx+C}{(x-1)^2}\)
+	but it is far easier to work with the fully decomposed variant with constants on
+	the numerator.
+\end{exmp}
+
+\begin{itemize}
+	\item An improper fraction can be broken down to a polynomial of the degree
+	being the difference in the degree of the numerator and denominator,
+	and the partial fractions assuming the original fraction
+	was a proper fraction.
+	\item It can also be dealt with using long division to directly
+	obtain a quotient - the polynomial - and the fraction, which may
+	need to be PFD'd.
+\end{itemize}
+
+\begin{exmp}
+	\begin{equation*}
+		\frac{3x^2 + 2x}{x+1} = Ax + B \quad + \frac{C}{x+1}
+	\end{equation*}
+	The difference in degree between the numerator and denominator is 1.
+	So, a polynomial of degree 1 and PF(s) of the fraction assuming it was
+	proper.
+\end{exmp}
+\begin{exmp}
+	\begin{equation*}
+		\frac{3x^2 + 2x}{x+1} = Ax + B \quad + \frac{C}{x+1}
+	\end{equation*}
+	Using long division, the quotient is found to be \(3x-1\) with remainder 1.
+	So we end up with this.
+	\begin{equation*}
+		\frac{3x^2 + 2x}{x+1} = 3x - 1 + \frac{1}{x+1} 
+	\end{equation*}
+\end{exmp}
+
+\subsection{Solving Partial Fractions}
+The two main ways of solving are through \textbf{System of linear equations}
+and \textbf{Substitution of values}, a variation of which is the
+\textbf{``Cover-up" method}.
+
+\begin{exmp}
+	From Example \ref{exmp:pfd-basicfactors}, using substitution method.
+	
+	\begin{align*}
+		& \frac{3x+5}{(x-3)(2x+1)} = \frac{A}{(x-3)} + \frac{B}{(2x+1)} &\\
+		& \Rightarrow 3x+5 = A(2x+1) + B(x-3) & \qquad \text{find \(x\) s.t. A or B is
+			removed} & \\
+		x = 3, \quad & \Rightarrow 3(3) + 5 = A(2(3)+1) + (0)B &\\
+		& \Rightarrow A = \frac{14}{7} = 2 & \\
+		x = -0.5, \quad & \Rightarrow 3(-0.5) + 5 = (0)A + -3.5B &\\
+		& \Rightarrow B = -1 &
+	\end{align*}
+\end{exmp}
+
+\begin{exmp}\label{exmp:pfd-largeone}
+	From Example \ref{exmp:pfd-basicfactors}, using System of linear equations.
+	\begin{align*}
+		& 3x+5  = A(2x+1) + B(x-3)\\
+		\Rightarrow & \dots = 2Ax + Bx + A - 3B \\
+		\Rightarrow & 3x+5  = (2A + B)x + (A-3B) \\
+		\Rightarrow & \left\{ \begin{aligned}
+			3 = 2A + B\\
+			5 = A - 3B
+		\end{aligned} \right. \\
+		\Rightarrow &  \left\{ \begin{aligned}
+			& A = 2,\\
+			& B = -1
+		\end{aligned} \right.
+	\end{align*}
+\end{exmp}
+\begin{exmp}Using ``cover-up" method.\\
+	To find A, this part shows the full working.
+	\begin{align*}
+		& \frac{x}{(x-3)^2(x+1)} = \frac{A}{(x-3)^2} + \frac{B}{(x-3)} + \frac{C}{(x+1)}\\
+		& \Rightarrow \left(\frac{x}{(x-3)^2\cancel{(x+1)}} = \frac{A{\color{blue}(x+1)}}{(x-3)^2} + \frac{B{\color{blue}(x+1)}}{(x-3)} + \frac{C}{\cancel{(x+1)}}\right)\cdot \cancel{(x+1)}\\
+		& x = -1 \Rightarrow \frac{-1}{(-1-3)^2} = \cancel{\frac{A{\color{red}(-1+1)}}{(x-3)^2}} + \cancel{\frac{B{\color{red}(-1+1)}}{(x-3)}} + C\\
+		& \Rightarrow C = \frac{-1}{16}
+	\end{align*}
+	Skipping over the details is much faster.\\
+	Select the denominator of the partial fraction, and then find \(x\) s.t.
+	the it is 0, then substitute the value of \(x\)
+	into the original fraction, \textbf{ignoring} the same factor on
+	the denominator.
+	\begin{flalign*}
+		& \frac{x}{{\color{red}(x-3)^2}(x+1)} = \frac{A}{\color{red}(x-3)^2} + {\color{red}\frac{B}{(x-3)} + \frac{C}{(x+1)}}\\
+		x = 3 \Rightarrow & A = \frac{3}{4}\\
+	\end{flalign*}
+	Since both sides are equivalent, substitute any value of \(x\).
+	\begin{align*}
+		& \frac{x}{(x-3)^2(x+1)} = \frac{3}{4(x-3)^2} + \frac{B}{(x-3)} + \frac{-1}{16(x+1)}\\
+		x = 2, & \Rightarrow B = \frac{1}{16}
+	\end{align*}
+\end{exmp}
+
+On fractions with repeated roots, it is harder to use the cover
+up method. Only the PF with the highest power of the factor can
+be found using this.\\
+Larger/harder algebraic fractions, need a mix of approaches are
+needed to find all unknown constants.
