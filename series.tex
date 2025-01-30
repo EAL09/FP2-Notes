@@ -1,0 +1,40 @@
+\section{Series}
+\begin{multicols}{2}[
+	The summation of a sequence with general term \(a_r\),
+	which can be represented as the difference between two consecutive
+	terms in sequence \(f(n)\), i.e. \(f(r) - f(r+1)\) or similar.
+	]
+	\noindent Then, 
+	\begin{equation*}
+		\sum_{r=1}^{n} a_r = \sum_{r=1}^{n} f(r) - f(r+1)
+	\end{equation*}
+	So,
+	\begin{equation*}
+		\sum_{r=1}^{n} u_r = \sum \left\{\begin{alignedat}{3}
+			u_1 &= &f(1) - &f(2),\\
+			u_2 &= &f(2) - &f(3),\\
+			u_3 &= &f(3) - &f(4),\\
+			&	&\vdots &\\
+			u_n &= &f(n) - &f(n+1)
+		\end{alignedat}\right.
+	\end{equation*}
+	As they're being summed up, terms cancel out.
+	\begin{equation*}
+		\sum_{r=1}^{n} u_r = \sum \left\{\begin{alignedat}{3}
+			u_1 &= &f(1) - &\cancel{f(2)},\\
+			u_2 &= &\cancel{f(2)} - &\cancel{f(2)},\\
+			u_3 &= &\cancel{f(3)} - &\cancel{f(2)},\\
+			&	&\vdots &\\
+			u_n &= &\cancel{f(n)} - &f(n+1)
+		\end{alignedat}\right.
+	\end{equation*}
+	Which results in
+	\begin{equation*}
+		\sum_{r=1}^{n} u_r = f(1) - f(n+1)
+	\end{equation*}
+\end{multicols}
+Write out enough terms to make it clear
+what terms are canceling out. E.g.,
+if the general term of series is \(f(n) - f(n+2)\)
+or similar, consider the terms \(f(1), f(2)\) to \(f(n+1)\)
+and \(f(n+2)\)
