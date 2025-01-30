@@ -64,15 +64,12 @@ other cases where it hasn't been completely decomposed.
 		\frac{3x+1}{(x-1)^2(x+2)}
 	\end{equation*}
 	This expression has one unique factor, and a repeated one.
-	The possible factors are therefore \((x+2)\), \((x-1)\), and \((x-1)^2\),
-	as those are the only possible factors that can make up the original
-	denominator. So,
+	So the factors are \((x+2)\), \((x-1)\), and \((x-1)^2\). So,
 	\begin{equation*}
 		\frac{3x+1}{(x-1)^2(x+2)} = \frac{A}{(x+2)} + \frac{B}{(x-1)} + \frac{C}{(x-1)^2}
 	\end{equation*}
-	It is possible to break the factors down to only \(\frac{A}{(x+2)} + \frac{Bx+C}{(x-1)^2}\)
-	but it is far easier to work with the fully decomposed variant with constants on
-	the numerator.
+	\textit{It is possible to break the factors down to only \(\frac{A}{(x+2)} + \frac{Bx+C}{(x-1)^2}\),
+	but it gets harder.}
 \end{exmp}
 
 \begin{itemize}
@@ -80,12 +77,9 @@ other cases where it hasn't been completely decomposed.
 	being the difference in the degree of the numerator and denominator,
 	and the partial fractions assuming the original fraction
 	was a proper fraction.
-	\item It can also be dealt with using long division to directly
-	obtain a quotient - the polynomial - and the fraction, which may
-	need to be PFD'd.
 \end{itemize}
 
-\begin{exmp}
+\begin{exmp}\label{exmp:pfd-improper}
 	\begin{equation*}
 		\frac{3x^2 + 2x}{x+1} = Ax + B \quad + \frac{C}{x+1}
 	\end{equation*}
@@ -93,25 +87,15 @@ other cases where it hasn't been completely decomposed.
 	So, a polynomial of degree 1 and PF(s) of the fraction assuming it was
 	proper.
 \end{exmp}
-\begin{exmp}
-	\begin{equation*}
-		\frac{3x^2 + 2x}{x+1} = Ax + B \quad + \frac{C}{x+1}
-	\end{equation*}
-	Using long division, the quotient is found to be \(3x-1\) with remainder 1.
-	So we end up with this.
-	\begin{equation*}
-		\frac{3x^2 + 2x}{x+1} = 3x - 1 + \frac{1}{x+1} 
-	\end{equation*}
-\end{exmp}
 
 \subsection{Solving Partial Fractions}
-The two main ways of solving are through \textbf{System of linear equations}
+The two main ways of solving are through \textbf{Algebraic long division}, 
+\textbf{System of linear equations},
 and \textbf{Substitution of values}, a variation of which is the
 \textbf{``Cover-up" method}.
 
 \begin{exmp}
 	From Example \ref{exmp:pfd-basicfactors}, using substitution method.
-	
 	\begin{align*}
 		& \frac{3x+5}{(x-3)(2x+1)} = \frac{A}{(x-3)} + \frac{B}{(2x+1)} &\\
 		& \Rightarrow 3x+5 = A(2x+1) + B(x-3) & \qquad \text{find \(x\) s.t. A or B is
@@ -168,3 +152,19 @@ up method. Only the PF with the highest power of the factor can
 be found using this.\\
 Larger/harder algebraic fractions, need a mix of approaches are
 needed to find all unknown constants.
+
+Improper fractions can also be dealt with using long division to directly
+obtain a quotient - the polynomial - and the fraction, which may
+need to be PFD'd.
+
+\begin{exmp}
+From Example \ref{exmp:pfd-improper}, using long division
+	\begin{equation*}
+		\frac{3x^2 + 2x}{x+1} = Ax + B \quad + \frac{C}{x+1}
+	\end{equation*}
+	Using long division, the quotient is \(3x-1\) with remainder 1.
+	\begin{equation*}
+		\frac{3x^2 + 2x}{x+1} = 3x - 1 + \frac{1}{x+1} 
+	\end{equation*}
+\end{exmp}
+\newpage
