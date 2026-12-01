@@ -1,26 +1,39 @@
-\documentclass[titlepage, draft]{article}
-\usepackage[margin=3.5cm, includefoot]{geometry}
-\usepackage{amsmath, amsthm}
-\usepackage{multicol}
-\usepackage{polynom}
-\usepackage{longdivision}
-\usepackage{color}
-\usepackage{tcolorbox}
-\usepackage{cancel}
+\documentclass[titlepage, final]{article}
+\usepackage{geometry} % Doc Setup
+\usepackage{multicol, float, wrapfig} % Doc Organization
+\usepackage{amsmath, amsthm, amssymb} % Math Stuff 1
+\usepackage{tikz} % Math Stuff 2
+\usepackage{polynom, longdivision, cancel, mathtools} % Math Stuff 3
+\usepackage{color, tcolorbox} % Fancier stuff
+\usepackage{lipsum} % Testing Stuff
 \usepackage[backend=bibtex, sorting=none, style=numeric-comp]{biblatex}
 
+% Package Setup
+\geometry{a4paper, margin=2.5cm, includefoot}
+\usetikzlibrary{positioning, arrows.meta}
 \addbibresource{sources.bib}
+\bibliography{sources}
+
+% Custom Stuff
 \theoremstyle{definition}
 \newtheorem{exmp}{Example}[section]
+\DeclareMathOperator{\cis}{cis}
+\numberwithin{equation}{section} % e.g. 2.5 -> Section 2, Subsection 5.
+\numberwithin{figure}{section}
 
 \begin{document}
 \title{FMaths2 AIO}
 
 \maketitle
-%\tableofcontents
-%\thispagestyle{empty}
+\tableofcontents
+\thispagestyle{empty}
 \newpage
 
 \include{pfd.tex}
 \include{series.tex}
+%\include{inequalities.tex}
+\include{complex.tex}
+
+\printbibliography
+
 \end{document}

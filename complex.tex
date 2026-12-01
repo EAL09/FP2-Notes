@@ -1,0 +1,304 @@
+\section{Complex Numbers}
+%This section presumes: Re() and Im() function, plotting complex numbers,
+%modulus and angles of a complex number.
+
+\subsection{Exponential Form}
+The mod-arg form of a complex number can
+be expressed as exponential form
+\begin{equation}\label{eqn:cplx-euler-form}
+	z = \cos\theta + i\sin\theta = e^{i\theta} 
+\end{equation}
+This is derived from Maclaurin series of Sine and Cosine functions, which
+are equated to maclaurin series of \(e^x\). \(x\) is set as \(i\theta\).
+Grouping of real parts and imaginary parts is done to then substitute
+infinite series of Sine and Cosine.
+
+\(x+iy\) is converted to \(r(\mathrm{cis}(\theta))\) by \(r=\sqrt{x^2 + y^2}\),
+and \(\theta = \arctan(\frac{y}{x})\) --- ensure it is measured
+from \(x^+\) axis by subtracting it from \(\pi\) if necessary.
+This is the same as \(re^{i\theta}\).
+
+
+
+%\noindent Cosine and Sine of \(\theta\) can be expressed in a 
+%Maclaurin Series.
+%\begin{align}
+%	\cos\theta &= 1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \frac{\theta^6}{6!} + \dots + \frac{(-1)^r\theta^{2r}}{(2r)!} + \dots \label{eqn:cos-infty}\\
+%	\sin\theta &= 1 - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \frac{\theta^7}{7!} + \dots + \frac{(-1)^r\theta^{2r+1}}{(2r+1)!} + \label{eqn:sin-infty}\dots
+%\end{align}
+%
+%\noindent\(e^x, x\in \mathbb{R}\) can be given as
+%\begin{equation}
+%	e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} \dots + + \frac{x^r}{r!} + \dots
+%\end{equation}
+%Using these, Equation \ref{eqn:cplx-euler-form} can be shown
+%\begin{align*}
+%	e^x &= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots\\
+%	x=i\theta \Rightarrow e^{i\theta} &= 1 + i\theta + \frac{(i\theta)^2}{2!} + \frac{(i\theta)^3}{3!}
+%	+ \frac{(i\theta)^4}{4!} + \frac{(i\theta)^5}{5!} + \frac{(i\theta)^6}{6!} + \dots\\
+%	& = {\color{blue}1} + {\color{red} i\theta} - {\color{blue}\frac{\theta^2}{2!}} - {\color{red}\frac{i\theta^3}{3!}} + {\color{blue}\frac{\theta^4}{4!}} + {\color{red}\frac{i\theta^5}{5!}} - {\color{blue}\frac{\theta^6}{6!}} + \dots\\
+%	& = \left({\color{blue}1-\frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \frac{\theta^6}{6!} + \dots} \right) + i\left({\color{red}\theta + \frac{\theta^3}{3!} + \frac{\theta^5}{5!} + \dots}\right)\\
+%	\text{From equations \ref{eqn:cos-infty} and \ref{eqn:sin-infty}}\\
+%	& = \sin\theta + i\cos\theta
+%\end{align*}
+
+
+
+\subsection{Multiplying Complex Numbers}
+For any two complex numbers \(z_1\) and \(z_2\), of the form \(r_1e^{i\theta_1}\) and \(r_2e^{i\theta_2}\) respectively
+\begin{itemize}
+	\item \(|z_1z_2| = |z_1||z_2|\) --- the modulus multiplies (i.e.
+	length of distance from center changes).
+	\item \(\arg(z_1z_2) = \arg(z_1) + \arg(z_2)\) --- the argument adds (i.e.
+	angle from \(x^+\) axis changes). Negative arguments also appply.
+	\item Hence, \(z_1z_2 = r_1r_2e^{i(\theta_1+\theta_2)}\) --- this is a special
+	case for the law of indices for complex numbers.
+	\item For divisions, magnitude is divided, and argument is subtracted.
+	\item The argument of a number should ideally be \(-\pi < \theta \leq \pi\),
+	usually done by adding \(\pm2\pi\) to a number that is out of 
+	the range.
+	\item Use geometrical reasoning to find possible arguments of a
+	number.
+\end{itemize}
+\begin{multicols}{2}
+\begin{exmp} Multiplication of complex numbers
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=2]
+		\draw [-stealth] (-1.5,0) -- (1.5,0);
+		\draw [-stealth] (0,-0.2) -- (0,1.5);
+		\draw [-Latex, thin](0,0) -- (0.866025,0.5) node[anchor=south]{\(1e^{i\frac{\pi}{6}}\)}; 
+		\draw (8pt,0) arc [start angle =0, end angle =30, radius = 8pt,] node[below right = 0.6pt and 2pt, fill=white]{\(\theta_1\)};
+		\draw [-Latex, thin] (0,0) -- (-0.63,1.1) node[anchor=south]{\(1.25e^{i\frac{2\pi}{3}}\)};
+		\draw (14pt,0) arc  [start angle = 0, end angle = 120, radius=14pt] node[midway, anchor=north east]{\(\theta_2\)};
+		\draw [-Latex, thin, red] (0,0) -- (-1.08, 0.625) node[anchor=south east]{\(1.25e^{i\frac{5\pi}{6}}\)};
+		\draw (18pt, 0) arc [start angle=0, end angle=150, radius=18pt, red] node[midway, above=2pt,fill=white]{\(\theta_1 + \theta_2\)};
+	\end{tikzpicture}
+	\caption{\(r_1 \times r_2\) visualized}
+\end{figure}
+
+Given \(z_1 = 1e^{i\frac{\pi}{6}}, z_2 = 1.25e^{i\frac{2\pi}{3}}\), the product
+is visualized on the figure. The things to notice here are:
+\begin{enumerate}
+	\item \(1 \times 1.25\) is \(1.25\) --- increase in length
+	\item  \(\frac{2\pi}{3} + \frac{\pi}{6} = \frac{5\pi}{6}\) --- increase in angle
+	\item \(1.25e^{i\frac{2\pi}{3}} \times 1e^{i\frac{1\pi}{6}} = 1.25e^{i\frac{5\pi}{6}}\)
+\end{enumerate}
+\end{exmp}
+\end{multicols}
+
+\begin{multicols}{2}
+\begin{exmp} Multiple possible results from limited information
+	\begin{align*}
+		|z|=1.5, \mathrm{Im}(z)=1, z\in\mathbb{C}\\
+		\arg(z)=\arcsin\left(\frac{1}{1.5}\right) &\approx 41.8\deg= \theta_1\\
+		180\deg - \arcsin\left(\frac{1}{1.5}\right) &\approx 138.2\deg= \theta_2
+	\end{align*}
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.5]
+			\draw [-stealth] (-1.5,0) -- (1.5,0) node [anchor=north] {Re};
+			\draw [-stealth] (0,-0.3) -- (0,1.5) node [anchor=east] {Im};
+			\draw [dashed] (-1.5,1) -- (1.5,1);
+			\draw [-stealth] (0,0) -- (1.12,1);
+			\draw (7pt,0) arc [radius=7pt, start angle=0, end angle=41.8] node [anchor=west] {\(\theta_1\)};
+			\draw [-stealth] (0,0) -- (-1.12,1);
+			\draw (15pt,0) arc [radius=15pt, start angle=0, end angle=138.2] node [midway, anchor=south]{\(\theta_2\)};
+			\draw (1,1.2) node {\(z = \pm1.11803+i\)} ;
+		\end{tikzpicture}
+		\caption{Possible Values of \(|z|\)}
+	\end{figure}
+\end{exmp}
+\end{multicols}
+
+\begin{itemize}
+	\item Conversions between mod-argument form (both \(x+iy\) and \(r(cis\theta)\))
+	and exponential form are necessary.
+	\item Shortcuts like \(\sin(-\theta) = -\sin(\theta)\) and \(\cos(-\theta) = \cos(\theta)\)
+	are heavily used. E.g. in \(r(\cos(\theta) - \sin(\theta)) \implies \mathrm{arg}(\dots) = -\theta\)
+	\item Limited information, e.g. Re()/Im() in combination with mod() will provide two possible
+	values.
+	\item Multiplication between complex numbers is easier in the form of \(re^{(i\theta)}\)
+\end{itemize}
+
+
+
+\subsection{De Moivre's Theorem and Trigonometric Identities}
+\begin{equation}
+	(r(\cos\theta + i\sin\theta))^n = r^n\mathrm{cis}(n\theta), n\in\mathbb{Z}
+\end{equation}
+\begin{itemize}
+	\item Exponential variation is \((re^{i\theta})^n=r^ne^{in\theta}, n\in\mathbb{Z}\).
+	\item Proofs can be done through induction (for positive integers only)
+	\item This can be used with multiplication of complex numbers.
+\end{itemize}
+
+De Moivre's theorem can be used in conjuction with binomial theorem to derive
+trigonometric identities. The first type of questions is in the form of
+\(\cos(n\theta)\)/\(\sin(n\theta)\), which equals some expression.
+
+The general idea is using de Moivre's theorem, and then equating real and imaginary
+parts with cosine (real) and sine (imaginary). The steps to do so are:
+\begin{enumerate}
+	\item Question asks for \(\sin(n\theta)\) OR \(\cos(n\theta)\)
+	--- Obviously this is a \textit{part} of \((\mathrm{cis}(\theta))^n\) after applying
+	De Moivre's theorem. Take De Moivre's theorem of this to work on.
+	\item \(\cos(n\theta) + i\sin(n\theta) = \) binomial expanded expression
+	\item \(\cos(n\theta) + i\sin(n\theta) = (\dots ) + i(\dots)\) --- The expansion is then grouped into
+	real and imaginary parts.
+	\item \(\cos(n\theta) = (\dots) + \cancel{i(\dots)}\) --- If cosine is required, remove the
+	imaginary parts
+	\item \(i\sin(n\theta) = \cancel{(\dots)} + i(\dots)\) --- If sine is required, remove
+		the real parts.
+	\subitem \(\cancel{i}\sin(n\theta) = \cancel{i}(\dots)\) --- cancel the \(i\) out.
+\end{enumerate}
+
+\begin{exmp}
+Question: \(\cos(2\theta) \equiv ? \)
+\begin{flalign*}
+	& \cos({\color{red}2}\theta) & \text{\(n=2\) in this case}\\
+	& (\cos(\theta) + i\sin(\theta))^{\color{red}2} & \text{Apply n = 2}\\
+	= &\cos^2(\theta) + 2i\cos(\theta)\sin(\theta) + i^2\sin^2(\theta)
+		& \text{Expand using binomial expansion}\\
+	= & \cos^2(\theta) + 2i\cos(\theta)\sin(\theta) - sin^2(\theta) & \text{Simplify}\\
+	& (\cos(\theta) + i\sin(\theta))^{2} = \cos(2\theta) + i\sin(2\theta) & \text{Apply De Moivre's}\\
+	\implies & \cos(2\theta) + i\sin(2\theta) = \cos^2(\theta) + 2i\cos(\theta)\sin(\theta) - sin^2(\theta) & 
+		\text{Equate Expansion to De Moivre's}\\
+	\implies & \cos(2\theta) + \cancel{i\sin(2\theta)} =
+		\cos^2(\theta) + \cancel{2i\cos(\theta)\sin(\theta)} - sin^2(\theta) & \text{Question asks for
+		cosine}\\
+	\implies & \cos(2\theta) = cos^2(\theta) - sin^2(\theta) & \text{After cancelling imaginary part}\\
+	\therefore & \cos(2\theta) \equiv \cos^2 - \sin^2(2\theta) & \text{Final Result}
+\end{flalign*}
+\end{exmp}
+
+\newpage
+\noindent The second type of questions ask for expansions of \(\cos^n(\theta)\)/\(\sin^n(\theta)\)
+without powers.\\
+Given \(z = \cos(\theta) + i\sin(\theta)\)
+\begin{itemize}
+	\item \(z^{-n} = \cos(n\theta) - \sin(n\theta)\)
+	\item \(z^n + \frac{1}{z^n} = 2\cos(n\theta)\)
+	\item \(z^n - \frac{1}{z^n} = 2i\sin(n\theta)\)
+\end{itemize}
+
+\noindent The steps to work through the question of this type is this:
+\begin{enumerate}
+	\item Use \(z + \frac{1}{z}\) if cosine is required, or \(z - \frac{1}{z}\) if
+	sine is required.
+	\item Add the required power (identify \(n\) from the question) on the chosen expression and expand it (binomial)
+	\item Group the expansion according to the powers of \(n\) on \(z^n + \frac{1}{z^n}\).
+	\item Apply the equations for those groupings.
+\end{enumerate}
+
+This type of question is used with integration, as integrating \(cos^2(\theta)\) is hard
+but the other form isn't.
+
+
+
+\subsection{Roots of Complex Numbers\cite{WikiRootsUnity}\cite{Complexes}}
+For equations of the form \(z^n -w =0 \), if \(z,w \neq 0; z,w\in \mathbb{C}\) and
+\(n\in\mathbb{Z}^+\) then it has \(n\) distinct solutions. (A n-degree polynomial has
+exactly n possible solutions).
+
+\begin{multicols}{2}
+\begin{figure}[H]
+\centering
+	\begin{tikzpicture}[scale=1.5]
+		\draw [-stealth] (-1.5,0) -- (1.5,0) node [anchor=west] {Re};
+		\draw [-stealth] (0,-1.5) -- (0, 1.5) node [anchor=south] {Im};
+		\draw [-Circle] (0,0) -- (1,0) node [anchor= south west] {\(\omega^0\)};
+		\draw [-Latex] (10pt, 0) arc [radius = 10pt, start angle = 0, end angle = 120] node [midway,anchor=south west] {\(\frac{2\pi}{3}\)};
+		\draw [-Circle] (0,0) -- (-0.5, 0.866) node [anchor= south] {\(\omega^1\)};
+		\draw [-Latex](-5pt, 8.66pt) arc [radius=10pt, start angle = 120, end angle = 240] node [midway,anchor=south east] {\(\frac{2\pi}{3}\)};
+		\draw [-Circle] (0,0) -- (-0.5, -0.866) node [anchor= east] {\(\omega^2\)};
+		\draw [Latex-](10pt, 0) arc [radius = 10pt, start angle = 0, end angle = -120] node [midway,anchor=north west]{\(\frac{2\pi}{3}\)};
+		\draw [dashed] (1,0) -- (-0.5, 0.866) -- (-0.5, -0.866) -- cycle;
+	\end{tikzpicture}
+	\caption{3rd Root of Unity}\label{fig:complex-3rootunity}
+\end{figure}
+``Roots of Unity" specifically refer to the solutions of equation \(z^n = 1\). The
+following rules however, apply for all equations of the form \(z^n-w=0; z,w\in\mathbb{C}\)
+\begin{itemize}
+	\item The \(n\)-roots of a number form a polygon of \(n\)-sides. And 
+		each root form the vertices of the \(n\)-gon.
+	\item The sum of the roots is 0.
+	\item The way angles \& modulos change are the same as in multiplication
+	of these numbers.
+\end{itemize}
+\end{multicols}
+
+The general solutions to the root of complexes \(z^n=w\)
+is
+\begin{equation}
+	z_k = \sqrt[n]{|w|}\, \cis\left(\frac{\theta}{n} +
+	\frac{2k\pi}{n}\right), k=0,1,2,\dots,n-1.
+\end{equation} 
+
+On the Roots of Unity, when \(z^n=1\), applying the general solution to it
+becomes \(z_k=1\cis\left(\frac{2\pi}{n}\right)^k, k=0,1,\dots,n-1\). As such,
+when \(\omega\) is a solution to the equation --- \(\omega = e^{\frac{2\pi i}{n}}\) --- the following
+applies:
+\begin{itemize}
+	\item \(1+\omega^1+\omega^2+\dots+\omega^{n-1} = 0\). This is because \(\omega^k =
+	\left(e^{\frac{2\pi i}{n}}\right)^k = e^{\frac{2\pi ki}{n}}\), which is
+	the sum of all roots.
+	\item As such, \(\omega^0, \omega^1, \dots, \omega^{n-1}\) form vertices of an \(n\)-gon.
+	\item 
+\end{itemize}
+
+Solutions to questions in \(z^n=w\)can be found using De Moivre's Theorem.
+By setting both \(z\) and \(w\) in exponential or cis form, sides, the
+argument and magnitudes can be equated. The arguments are not unique (\(\cos(\theta) =
+\cos(\theta + 2k\pi), k\in\mathbb{Z}\)), so this can be used as a variable.
+
+\begin{exmp}
+Find the solutions of \(z^2 = 1\)
+
+Answer is \(-1, +1\). But to derive it from these concepts...
+\begin{flalign*}
+	& z^2 = 1 & & \text{}\\
+	\implies& (re^{i\theta})^2 = e^{i(0)} & \text{Using Exponential form}\\
+	\implies& (re^{i\theta})^2 = e^{i(0 + {\color{red}2k\pi})}, k\in\mathbb{Z} & \text{Non-unique argument}\\
+	\implies& r^2e^{2i\theta} = e^{i{(0 + 2k\pi)}} & \text{Distribute Exponent LHS}\\
+	\implies& 2\cancel{i}\theta = \cancel{i}(\cancel{0+}2k\pi) & \text{Equate Arguments, Cancel \(i\)}\\
+	\implies& \theta = \frac{2k\pi}{2} & \text{Simplify}\\
+	\therefore\,& \theta = 0\pi, 1\pi, 2\pi, ..., k\pi & \text{Range is \((-\pi, \pi]\). Only
+		2 unique values exist}\\
+	\implies& \theta = 0\pi, 1\pi = 0, \pi & \text{Unique solutions}\\
+	&&\\
+	\therefore\,& z = r(e^{0i}), r(e^{i\pi}) & \text{Substitute arguments into exponential form.}\\
+	\implies&  z = r(1), r(-1) & \text{Solution of \(z\)}
+\end{flalign*}
+In this case, \(r\) is 1, since square root of 1 is 1. So the final answer is
+\(z_0 = 1, z_1 = -1 \)
+\end{exmp}
+
+In case of \(w\) where it is explicitly complex...
+\begin{exmp}
+\begin{multicols}{2}
+	Argand Diagram of \(z^3 = 1+i\)
+
+The magnitude of \(1+i\) is \(\sqrt{2}\),
+the initial argument is \(\frac{\pi}{4}\).
+
+The next angles are: \(\frac{\pi/4}{3} + \frac{2k\pi}{3}, k\in\mathbb{Z}\). There are 3
+unique values to be found, so try \(k = 0, 1, 2\). The result is \(\frac{\pi}{12}, \frac{3\pi}{4}, \frac{17\pi}{12}\) (last one is \(\frac{-7\pi}{12}\) after subtracting \(2\pi\))\\
+The final magnitude of each 3 roots are \(\sqrt[3]{\sqrt{2}}\).
+Plotting these in an argand diagram...
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.5]
+	\draw [-stealth] (-1.5,0) -- (1.5,0) node [anchor=west] {Re};
+	\draw [-stealth] (0,-1.5) -- (0, 1.5) node [anchor=south] {Im};
+	\draw [color=red, -Circle] (0,0) -- (45:1.41) node [above] {\(1+i\)};
+	\draw [-Circle] (0,0) -- (15:1.22) node [pos=1.2] {\(z_0\)} ;
+	\draw [-Circle] (0,0) -- (135:1.22) node [pos=1.2] {\(z_1\)};
+	\draw [-Circle] (0,0) -- (-105:1.22) node [pos=1.2]{\(z_2\)};
+\end{tikzpicture}
+\caption{Argand diagram of \(z^3=1+i\)}
+\end{figure}
+\end{multicols}
+\end{exmp}
