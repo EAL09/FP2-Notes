@@ -2,9 +2,9 @@
 \usepackage{geometry} % Doc Setup
 \usepackage{multicol, float, wrapfig} % Doc Organization
 \usepackage{amsmath, amsthm, amssymb} % Math Stuff 1
-\usepackage{tikz} % Math Stuff 2
+\usepackage{tikz, pgfplots} % Math Stuff 2
 \usepackage{polynom, longdivision, cancel, mathtools} % Math Stuff 3
-\usepackage{color, tcolorbox} % Fancier stuff
+\usepackage{xcolor, tcolorbox} % Fancier stuff
 \usepackage{lipsum} % Testing Stuff
 \usepackage[backend=bibtex, sorting=none, style=numeric-comp]{biblatex}
 
@@ -18,6 +18,7 @@
 \theoremstyle{definition}
 \newtheorem{exmp}{Example}[section]
 \DeclareMathOperator{\cis}{cis}
+\newcommand{\ddx}[2][x]{\mathop{\frac{\mathrm{d}{#2}}{\mathrm{d}{#1}}}}
 \numberwithin{equation}{section} % e.g. 2.5 -> Section 2, Subsection 5.
 \numberwithin{figure}{section}
 
@@ -33,6 +34,7 @@
 \include{series.tex}
 %\include{inequalities.tex}
 \include{complex.tex}
+\include{1ode.tex}
 
 \printbibliography
 

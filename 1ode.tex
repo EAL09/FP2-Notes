@@ -1,0 +1,107 @@
+\section{First-Order Differential Equations}
+\begin{multicols}{2}[...Are equations with first order of differentials. E.g.
+	\(\ddx{y} + 1 = 2x\). Solutions to these can be found by modifying the equations
+	and finding the integral.]
+A ``Family of solutions" are curves with the \(+c\) constant of
+integration iterating over multiple values. The family of solutions
+to the equation \(\ddx{y} + 1 = 2x\) is curves of \(y=x^2-x+c, c=0,1,2\dots\)
+
+\begin{exmp}
+\begin{align*}
+	\ddx{y} +1 &= 2x\\
+	\ddx{y} &= 2x -1\\
+	\mathrm{dy} &= (2x-1)\mathrm{dx}\\
+	\int\mathrm{dy} &= \int(2x-1)\mathrm{dx}\\
+	y & = x^2 -x + c
+\end{align*}
+\end{exmp}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.7]
+	\begin{axis}[axis lines=center, domain=-2:3, ymin=-3]
+		\addplot[samples=20, smooth] {x^2 -x -2};
+		\addplot[samples=20, smooth] {x^2 -x -1};
+		\addplot[samples=20, smooth] {x^2 -x +0};
+		\addplot[samples=20, smooth] {x^2 -x +1};
+		\addplot[samples=20, smooth] {x^2 -x +2};
+	\end{axis}
+\end{tikzpicture}
+	\caption{Family of Curves of \(x^2-x+c, c=-2,-1,0,1,2\)}
+\end{figure}
+\subsection{Separable Differential Equations}
+To solve it, swap functions of y and x on either side such that the
+infinitesimals (dy and dx) are with their respective variables (y and x).
+Integrate both sides and that's that. The general formula is..
+\begin{equation}
+	\begin{split}
+		\ddx{y} = \mathop{f}(x)\mathrm{g}(y)\\
+		\implies \int\frac{1}{\mathop{g}(y)}\mathrm{d}y=
+		\int\mathop{f}(x)\mathrm{d}x
+	\end{split}
+\end{equation}
+\end{multicols}
+
+\subsection{Linear Differential Equations}
+\begin{itemize}
+	\item In a lot of cases, the forms of the integrands are the result
+of a product rule in differentiation\\(\(\ddx{}(f\cdot g) = f'g + fg'\)).
+
+	\item Lin. Diff. Eqn. are of form \(\ddx{y} + \mathbf{P}(x)y = \mathbf{Q}(x)\). This
+exact form has a general solution.
+\end{itemize}
+The derivation of general solution uses an arbitrary continuous function, \(\mu(x)\)
+--- called an integration factor --- to match forms of differention product rule.\cite{Pauls1ODELinear}
+
+\begin{flalign*}
+	& \ddx{y} + P(x)\cdot y = Q(x) &\text{General Lin. Diff. Eqn Form}\\
+	\implies & {\color{red}\mu(x)}\ddx{y} + {\color{red}\mu(x)}\cdot P(x)\cdot y =
+	{\color{red}\mu(x)}\cdot Q(x) 	&\text{Multiply with integration factor}\\
+	\implies & {\color{red}\mu(x)\cdot \ddx{y}} + {\color{blue}\mu(x)\cdot P(x)\cdot y}
+		= \mu(x)\cdot Q(x) &\text{Matches form of } \ddx{}(\mu(x)\cdot y) = {\color{red}\mu(x)\cdot
+		y'} + {\color{blue}\mu(x)'\cdot y}\\
+\intertext{The second part of the equation can be equated with the product rule,
+	\(\mu(x)\cdot P(x){\color{gray}\cancel{y}} = \mu(x)'{\color{gray}\cancel{y}}\) This part of the
+	equation will be solved later}
+	\implies & \ddx{}({\color{olive}\mu(x)\cdot y}) = \mu(x)\cdot Q(x)
+		& \text{Using power rule: }\mu(x)\cdot y' + \mu(x)'\cdot y = {\color{olive}\ddx{}(\mu(x)\cdot y)}\\
+	\implies & \int\mathrm{d}(\mu(x)\cdot y) = \int\mu(x)\cdot Q(x)\mathrm{d}x &\\
+	\implies & \mu(x)\cdot y = \int\mu(x)\cdot Q(x)\mathrm{d}x &\text{This is the solution for this part}\\	
+\end{flalign*}
+The next part is solved simply by realizing \(\ddx{}(\ln(u(x))) = \frac{u(x)'}{u(x)}\)
+\begin{flalign*}
+	&  \mu(x)' = \mu(x)\cdot P(x) & \\
+	\implies & \frac{\mu(x)'}{\mu(x)} = P(x)& \text{This is in the form stated before}\\
+	\implies & \ln(\mu(x))' = P(x) & \text{Integrate both sides over d}x\\
+	\implies & \ln(\mu(x)) = \int{P(x)}\mathrm{d}x & \text{Make \(\mu(x)\) the subject}\\
+	\implies & \mu(x) = e^{\int{P(x)}\mathrm{d}x}&
+\end{flalign*}
+
+The final general solution of lin. diff. eqn's are
+\begin{equation}
+	\begin{split}
+		\mu(x)\cdot y = \int\mu(x)\cdot Q(x)\mathrm{d}x,\\
+		\mu(x) = e^{\int{P(x)}\mathrm{d}x}
+	\end{split}
+\end{equation}
+
+The equations in questions may be setup such that the general equation is
+unnecessary. Usually the LHS of the equation is already in the form of differentiation's
+product rule. As long as this form is found, integration can be done.
+
+\subsection{Substitution in Non-Linear DE's}
+
+In case the power of \(y\) is higher than 1, a substitution with a different
+variable can be made such that the equation can be turned into a Linear First Order
+Differential Equation. --- e.g. \(u=y^{-2}\) as a substitution. This substitution
+is usually given in the question.
+
+Considering \(\ddx{y}\) and \(u=f(y), y=g(x)\), the steps are:
+\begin{enumerate}
+	\item Differentiate the substitution variable (\(\ddx{u} = \dots\))
+	\item Change the subject to \(\ddx{y}\).
+	\item Substitute everything into the equation and cleanup.
+	\item Proceed with typical soliving methods to find \(u\) as subject
+		(see previous sections).
+	\item Re-substitute \(y\) into the last equation. --- That's the solution.
+\end{enumerate}
+Certain questions will only need parts of this, not all.
