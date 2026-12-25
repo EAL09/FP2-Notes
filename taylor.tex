@@ -1,0 +1,142 @@
+\section{Taylor Series\cite{WikiTaylorSeries}}
+This section is heavily inspired by 3Blue1Brown's Video --- ``Taylor Series \(|\) Chapter 11,
+Essence of Calculus", (\url{https://www.youtube.com/watch?v=3d6DsjIBzJ4})
+
+The idea is to find a polynomial that approximates a function at a
+certain point in a certain interval. This involves finding derivatives of the
+function at said certain point.
+\begin{itemize}
+	\item As the degree of polynomial increases, the accuracy of the approximation also
+	increases.
+	\item If the polynomial is infinitely long --- an infinite series --- then
+	it is called a ``Taylor Series".
+	\item The Taylor Series of a function is identical to the
+	function at a particular interval. Not all functions have taylor expansions
+	that are identical across the entire domain.
+\end{itemize}
+
+
+The general equation for taylor series is 
+\begin{equation}
+\begin{split}
+f(x)&=\frac{f(a)}{0!} + \frac{f'(a)}{1!}(x-a) + \frac{f''(a)}{2!}(x-a)^2 +
+\frac{f'''(a)}{3!}(x-a)^3  + \dots\\
+&=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n
+\end{split}
+\end{equation}
+...where \(a\) is the point where the approximation is being made.
+The \textbf{maclaurin series} of which is given by the equation when \(a=0\).
+
+\subsection{Derivation \& Theory}
+\begin{multicols}{2}
+Suppose the function \(f(x)=\cos(x)\) can be approximated by a quadratic function,
+\(P(x) = ax^2 + bx + c\). We can equate all coordiantes and derivatives of
+\(\cos(x)\) at \(x=0\) to \(P(x)\). i.e., at \(x=0, \cos(x)=P(x)\).
+\begin{flalign*}
+f(x) = & \cos(x)    & = & P(x) = ax^2 + bx + c\\
+f(0) = & \cos(0) = 1& = & P(0) = \cancel{a(0)^2} + \cancel{b(0)} + c \\
+       &            &  & \therefore c=1 \\
+f'(x)= & -\sin(x)   & = & P'(x)= 2ax + b \\
+f'(0)= & -\sin(0)=0 & = & P'(0)= \cancel{2a(0)} + b \\
+       &            &  & \therefore b = 0  \\
+f''(x)=& -\cos(x)   & = & P''(x)= 2a\\
+f''(0)=& -\cos(0)=-1& = & P''(0)= 2a\\
+       &            &  & \therefore a = \frac{-1}{2}
+\end{flalign*}
+So, \(P(x) = 1 -\frac{1}{2}x^2\). This can be done with a cubic equation,
+or a quartic, or higher. The gets more accurate as higher degree polynomials
+are found.
+
+\begin{figure}[H]
+	\centering
+\begin{tikzpicture}
+	\begin{axis}[xlabel=x,ylabel=y,
+		axis lines=center,
+		color=black,
+		y=1cm
+		]
+		\addplot[domain=-4.71:4.71, samples=100] {cos(deg(x))};
+		\addplot[samples=30, domain=-2.5:2.5, color=blue] {1 - 0.5*x^2};
+		\addplot[samples=40, domain=-3.7:3.7, color=red] {1 - 0.5*x^2 + (1/24)*x^4};
+	\end{axis}
+\end{tikzpicture}
+\caption{Quadratic and Quartic taylor expansion of \(\cos x\) function}
+\end{figure}
+\end{multicols}
+
+The maclaurin series formula has fractions like \(\frac{x^n}{n!}\) because
+the nth derivation of \(x^n\) will result in \(n!\), which will be compensated for
+by multiplying it with \(\frac{1}{n!}\).
+
+The point of approximation was made at \(x=0\). This can be changed by deriving
+functions from a different point, say \(x=\frac{\pi}{4}\). Doing so would result
+in the function \(Q(x) = \frac{\sqrt{2}}{2}-\frac{\sqrt{2}}{2}x-
+\frac{\sqrt{2}}{4}x^{2}\).
+The output would result in an offset value though, because the function \(Q(x)\)
+is centered around \(\frac{\pi}{4}\).\\
+This is why the \((x-a)\) part exists in the formula, to offset the inputs such that
+it matches the outputs. This can also be offset in the input directly.
+
+\begin{equation}
+	f(x+a)=\frac{f(a)}{0!} + \frac{f'(a)}{1!}(x) + \frac{f''(a)}{2!}(x)^2 +
+	\frac{f'''(a)}{3!}(x)^3  + \dots\\
+\end{equation}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[xlabel=x,ylabel=y,
+			axis lines=center,
+			color=black,
+			y=1.5cm
+			]
+			\addplot[domain=-4.71:4.71, samples=100] {cos(deg(x))};
+			\addplot[samples=30, domain=-3.5:1.5, color=blue] {-0.354*x^2 - 0.707*x + 0.707};
+			\addplot[color=blue, mark size=2pt, mark=*] coordinates {(0, 0.707)}
+				node[left, fill=white] {\((0, \frac{1}{\sqrt{2}})\)};
+			\addplot[mark size=2pt, mark=asterisk] coordinates {(0.785, 0.707)}
+				node[right]	{\((\frac{\pi}{4}, \frac{1}{\sqrt{2}})\)};
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Input of \(\pi/4\) on \(\cos(x)\) (black) is same as input of
+	0 on function \(Q(x)\) (blue). The outputs are shifted.}
+\end{figure}
+
+For further explanation, check Morphocular's Video ``The Subtle Reason Taylor
+Series Work \(|\) Smooth vs. Analytic Functions" --- \url{https://youtu.be/0HaBNdmUWXY}
+
+\subsection{Manipulations}
+The taylor expansions of standard functions \(\sin(x), \cos(x), e^x,\ln(x+1)\)
+are known. Other functions can be found from the series. Substitution,
+differentiation, integration, etc are applicable.
+\begin{exmp}
+The taylor expansion of \(e^{2x}\):
+\begin{align*}
+ e^x &= 1 + x + \frac{x^2}{2!} +  \frac{x^3}{3!} + \dots \\
+\implies e^{2x} &= 1 + (2x) + \frac{(2x)^2}{2!} +  \frac{(2x)^3}{3!} + \dots \\
+ &=1 + 2x + 2x^2 + \frac{4x^3}{3} + \dots 
+\end{align*}
+\(2x\) was simply substituted inplace of \(x\). Other functions can be substituted,
+so can its taylor series.
+\end{exmp}
+In other cases, such as \(\ln(5x+3)\), with a standard solution of \(\ln(x+1)\),
+substitute it such that \(\ln(3(\frac{5}{3}x + 1)) = \ln3 + \ln(\frac{5}{3}x+1)\).
+
+\subsection{Application on Differential Equation}
+Solution to differential equations (of any order) can be appproximated by 
+taylor series. This works by knowing the function a certain coordinate
+\((a,b)\) on the original function \(y\), and the function \(y'=f(x,y)\).
+Taking further derivatives of \(y'\) will give \(y'', y''',\dots\) --- Which
+can be substituted on to the Taylor Series formula.
+
+Assuming the solution \(y\) to a differential equation can be a series,
+then this can be applied.
+
+\begin{equation}
+y = y_0 + (x-x_0)\left.\ddx{y}\right|_{x_0}
++ \frac{1}{2!}(x-x_0)^2\left.\frac{\mathrm{d}^2y}{\mathrm{dx}^2}\right|_{x_0}
++ \frac{1}{3!}(x-x_0)^3\left.\frac{\mathrm{d}^3y}{\mathrm{dx}^3}\right|_{x_0}
++ \dots
+\end{equation}
+This is pretty much the same as the taylor series formula, just in terms of \(y\).
+

@@ -1,29 +1,39 @@
 \documentclass[titlepage, final]{article}
 \usepackage{geometry} % Doc Setup
-\usepackage{multicol, float, wrapfig} % Doc Organization
+\usepackage{multicol, float, wrapfig, hyperref} % Doc Organization
 \usepackage{amsmath, amsthm, amssymb} % Math Stuff 1
 \usepackage{tikz, pgfplots} % Math Stuff 2
 \usepackage{polynom, longdivision, cancel, mathtools} % Math Stuff 3
-\usepackage{xcolor, tcolorbox} % Fancier stuff
+\usepackage[dvipsnames]{xcolor} % Fancier stuff
 \usepackage{lipsum} % Testing Stuff
 \usepackage[backend=bibtex, sorting=none, style=numeric-comp]{biblatex}
 
 % Package Setup
 \geometry{a4paper, margin=2.5cm, includefoot}
 \usetikzlibrary{positioning, arrows.meta}
+\pgfplotsset{compat=1.18}
 \addbibresource{sources.bib}
 \bibliography{sources}
+
+\hypersetup{colorlinks=true,
+	linkcolor=RoyalPurple,
+	urlcolor=Mahogany,
+	citecolor=OliveGreen,
+	pdftitle={Further Mathematics 2 --- All In One Notes},
+	pdfauthor=EAL09,
+}
 
 % Custom Stuff
 \theoremstyle{definition}
 \newtheorem{exmp}{Example}[section]
 \DeclareMathOperator{\cis}{cis}
-\newcommand{\ddx}[2][x]{\mathop{\frac{\mathrm{d}{#2}}{\mathrm{d}{#1}}}}
+\newcommand{\ddx}[2][x]{\mathop{\frac{\mathrm{d}{#2}}{\mathrm{d{#1}}}}}
 \numberwithin{equation}{section} % e.g. 2.5 -> Section 2, Subsection 5.
 \numberwithin{figure}{section}
 
 \begin{document}
 \title{FMaths2 AIO}
+\author{EAL09}
 
 \maketitle
 \tableofcontents
@@ -35,6 +45,8 @@
 %\include{inequalities.tex}
 \include{complex.tex}
 \include{1ode.tex}
+%\include{2ode.tex}
+\include{taylor.tex}
 
 \printbibliography
 
